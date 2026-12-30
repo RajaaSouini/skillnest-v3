@@ -19,7 +19,7 @@ $categories = [$category, $category2];
     <h1>Les catégories</h1>
     <?php 
     foreach($categories as $categ):?>
-        <p><?= htmlspecialchars($categ->id_category)?> <?= htmlspecialchars($categ->nom_category) ?><?= htmlspecialchars($categ->description_category) ?></p>
+        <p><?= htmlspecialchars($categ->getId())?> <?= htmlspecialchars($categ->getNom()) ?><?= htmlspecialchars($categ->getDescription()) ?></p>
     <?php endforeach; ?>
 </body>
 </html>
