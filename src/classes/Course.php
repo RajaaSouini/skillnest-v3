@@ -115,5 +115,21 @@ class Course{
     public function setStudents(int $students_count): void{
         $this->students_count = $students_count;
     }
+
+
+
+    public function isFree(): bool
+    {
+        return $this->prix_cour == 0;
+    }
+
+    public function getFormattedPrice(): string
+    {
+        if ($this->isFree()) {
+            return 'Gratuit';
+        }
+
+        return number_format($this->prix_cour, 2, '.', ' ') . ' DH';
+    }
 }
 ?>
