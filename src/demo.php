@@ -1,11 +1,21 @@
 <?php
 require_once __DIR__ . '/classes/Category.php';
+require_once __DIR__ . '/classes/Course.php';
 
 $category = new Category(1 , "Frontend" , "Voici la description de la premiere category");
 
 $category2 = new Category(2 , "BACKEND","voici la description de la deuxieme category");
 
 $categories = [$category, $category2];
+
+
+
+
+$course1 = new Course(1, 'PHP objet', 'Les bases de la POO', 'Sara Alami', 'debutant', 'fr', 10, 300, 3, 'publie', '2026-10-10', 23);
+$course2 = new Course(2, 'PHP objet', 'Les bases de la POO', 'Sara Alami', 'debutant', 'fr', 10, 300, 3, 'publie', '2026-10-10', 23);
+
+$courses = [$course1, $course2];
+
 ?>
 
 <!DOCTYPE html>
@@ -20,6 +30,11 @@ $categories = [$category, $category2];
     <?php 
     foreach($categories as $categ):?>
         <p><?= htmlspecialchars($categ->getId())?> <?= htmlspecialchars($categ->getNom()) ?><?= htmlspecialchars($categ->getDescription()) ?></p>
+    <?php endforeach; ?>
+
+    <h2>Les courses</h2>
+    <?php foreach($courses as $cour): ?>
+        <p><?= htmlspecialchars($cour->getDescriptionCourse()) ?></p>
     <?php endforeach; ?>
 </body>
 </html>
