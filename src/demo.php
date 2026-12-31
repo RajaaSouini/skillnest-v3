@@ -11,8 +11,8 @@ $categories = [$category, $category2];
 
 
 
-$course1 = new Course(1, 'PHP objet', 'Les bases de la POO', 'Sara Alami', 'debutant', 'fr', 10, 300, 3, 'publie', '2026-10-10', 23);
-$course2 = new Course(2, 'PHP objet', 'Les bases de la POO', 'Sara Alami', 'debutant', 'fr', 10, 300, 3, 'publie', '2026-10-10', 23);
+$course1 = new Course(1, 'PHP objet', 'Les bases de la POO', 'Sara Alami',  Niveau::Debutant, Langue::En, 10, 300, 3, Statut::Brouillon, '2026-10-10', 23);
+$course2 = new Course(2, 'PHP objet', 'Les bases de la POO', 'Sara Alami',  Niveau::Debutant, Langue::Fr, 10, 300, 3, Statut::Publie, '2026-10-10', 23);
 
 $courses = [$course1, $course2];
 
@@ -34,7 +34,7 @@ $courses = [$course1, $course2];
 
     <h2>Les courses</h2>
     <?php foreach($courses as $cour): ?>
-        <p><?= htmlspecialchars($cour->getDescriptionCourse()) ?></p>
+        <p><?= htmlspecialchars($cour->getDescriptionCourse() . ' ' . $cour->getDate() . ' ' . $cour->getDuree() . ' ' . $cour->getLangue()->value ) ?></p>
     <?php endforeach; ?>
 </body>
 </html>

@@ -1,15 +1,16 @@
 <?php 
+require_once __DIR__ . '/enum.php';
 class Course{
     private int $id_course;
     private string $titre_cours ;
     private string $description_course ;
     private string $formateur_cour ;
-    private string $niveau_cour;
-    private string $langue_cours;
+    private Niveau $niveau_cour;
+    private Langue $langue_cours;
     private int $duree_cour ;
     private float $prix_cour ;
     private float $note_cour ;
-    private string $statut_cour ;
+    private Statut $statut_cour ;
     private string $date_publication;
     private int $students_count  ;
     
@@ -20,12 +21,12 @@ class Course{
         string $titre_cours,
         string $description_course ,
         string $formateur_cour ,
-        string $niveau_cour,
-        string $langue_cours,
+        Niveau $niveau_cour,
+        Langue $langue_cours,
         int $duree_cour , 
         float $prix_cour ,
         float $note_cour ,
-        string $statut_cour ,
+        Statut $statut_cour ,
         string $date_publication,
         int $students_count  )
     {
@@ -55,10 +56,10 @@ class Course{
     public function getFormateurCour(): string{
         return $this->formateur_cour;
     }
-    public function getNiveau(): string{
+    public function getNiveau(): Niveau{
         return $this->niveau_cour;
     }
-    public function getLangue(): string{
+    public function getLangue(): Langue{
         return $this->langue_cours;
     }
     public function getDuree(): int{
@@ -70,7 +71,7 @@ class Course{
     public function getNote(): float{
         return $this->note_cour;
     }
-    public function getStatut(): string{
+    public function getStatut(): Statut{
         return $this->statut_cour;
     }
     public function getDate(): string{
@@ -90,10 +91,10 @@ class Course{
     public function setFormateurCour(string $formateur_cour): void{
         $this->formateur_cour = $formateur_cour ;
     }
-    public function setNiveau(string $niveau_cour): void{
+    public function setNiveau(Niveau $niveau_cour): void{
         $this->niveau_cour = $niveau_cour;
     }
-    public function setLangue(string $langue_cours): void{
+    public function setLangue(Langue $langue_cours): void{
         $this->langue_cours = $langue_cours;
     }
     public function setDuree(int $duree_cour): void{
@@ -105,7 +106,7 @@ class Course{
     public function setNote(float $note_cour): void{
         $this->note_cour = $note_cour;
     }
-    public function setStatut(string $statut_cour): void{
+    public function setStatut(Statut $statut_cour): void{
         $this->statut_cour = $statut_cour;
     }
     public function setDate(string $date_publication): void{
